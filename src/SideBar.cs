@@ -61,7 +61,7 @@ namespace WeatherAlert
             using (LinearGradientBrush lb = new LinearGradientBrush(new RectangleF(16, 16, 34, 34), Color.FromArgb(129, 140, 248), Color.FromArgb(79, 70, 229), 55f))
                 UiKit.FillRound(g, bi, 9f, lb);
             Icons.Draw(g, "cloud_rain", new RectangleF(23, 22.5f, 20, 21), Color.White);
-            UiKit.Text(g, "天气哨兵", FBrand, Color.FromArgb(248, 250, 252), 57, 17);
+            UiKit.Text(g, "天气提醒", FBrand, Color.FromArgb(248, 250, 252), 57, 17);
             UiKit.Text(g, "WEATHER ALERT", FTag, Color.FromArgb(100, 116, 139), 58, 37);
 
             UiKit.Text(g, "导航", Theme.FSmall, Theme.SideMuted, 20, 72);

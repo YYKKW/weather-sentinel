@@ -1,8 +1,9 @@
-; 天气哨兵 Inno Setup 安装脚本（每用户安装，无需管理员权限）
-; 1.1.0：与 1.0.0 使用同一 AppId 和默认目录，直接覆盖升级；安装前会让正在运行的旧实例优雅退出。
+; 天气提醒 Inno Setup 安装脚本（每用户安装，无需管理员权限）
+; 1.1.1：中文名由「天气哨兵」改为「天气提醒」；沿用同一 AppId 和默认目录，直接覆盖升级；
+;        安装前会让正在运行的旧实例优雅退出，并清理旧名称的快捷方式。
 
-#define MyAppName "天气哨兵"
-#define MyAppVersion "1.1.0"
+#define MyAppName "天气提醒"
+#define MyAppVersion "1.1.1"
 #define MyAppExeName "WeatherAlert.exe"
 #define MyAppPublisher "WeatherAlert"
 #define MyAppId "B7E1C3A4-5F2D-4C9A-9D2E-7A6F1B8C4D10"
@@ -14,7 +15,7 @@ AppVersion={#MyAppVersion}
 AppVerName={#MyAppName} {#MyAppVersion}
 AppPublisher={#MyAppPublisher}
 AppComments=轻量天气监控与主动提醒（托盘常驻）
-VersionInfoVersion=1.1.0.0
+VersionInfoVersion=1.1.1.0
 VersionInfoDescription={#MyAppName} 安装程序
 VersionInfoProductName={#MyAppName}
 VersionInfoCompany={#MyAppPublisher}
@@ -43,6 +44,11 @@ Name: "chinesesimplified"; MessagesFile: "compiler:Languages\ChineseSimplified.i
 [Tasks]
 Name: "autostart"; Description: "开机自动启动（登录后在托盘运行）"; GroupDescription: "附加任务："
 Name: "desktopicon"; Description: "创建桌面快捷方式"; GroupDescription: "附加任务："; Flags: unchecked
+
+[InstallDelete]
+; 清理旧名称（1.1.0 及更早）遗留的快捷方式
+Type: filesandordirs; Name: "{userprograms}\天气哨兵"
+Type: files; Name: "{autodesktop}\天气哨兵.lnk"
 
 [Files]
 Source: "..\dist\WeatherAlert.exe"; DestDir: "{app}"; Flags: ignoreversion

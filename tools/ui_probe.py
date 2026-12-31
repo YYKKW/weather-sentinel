@@ -51,7 +51,7 @@ def find_top(title_part):
 
 def main():
     cmd = sys.argv[1]
-    wins = find_top("天气哨兵 · 天气提醒")
+    wins = find_top("天气提醒 · 天气提醒")
     if not wins:
         print("main window not found")
         return 1

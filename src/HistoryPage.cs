@@ -105,7 +105,7 @@ namespace WeatherAlert
         void ClearAll()
         {
             if (count == 0) return;
-            if (MessageBox.Show(FindForm(), "确定清空全部提醒记录？", "天气哨兵", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            if (MessageBox.Show(FindForm(), "确定清空全部提醒记录？", "天气提醒", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
             lock (app.CfgLock) { app.Cfg.History.Clear(); }
             app.RefreshUiLight();
         }

@@ -69,7 +69,7 @@ namespace WeatherAlert
             Action<string> W = delegate(string s) { sb.AppendLine(s); try { Console.WriteLine(s); } catch { } };
             try
             {
-                W("== 天气哨兵 自检 ==");
+                W("== 天气提醒 自检 ==");
                 string path = Path.Combine(dataDir, "config.json");
                 W("配置目录: " + dataDir + (File.Exists(path) ? "（已存在配置）" : "（无配置，使用默认值）"));
                 Config cfg = ConfigStore.Load(path);

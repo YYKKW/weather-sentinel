@@ -22,7 +22,7 @@ namespace WeatherAlert
         public MainForm(TrayApp a)
         {
             app = a;
-            Text = "天气哨兵";
+            Text = "天气提醒";
             Font = Theme.FBase;
             BackColor = Theme.MainBg;
             ForeColor = Theme.Text;

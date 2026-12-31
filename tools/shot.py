@@ -90,7 +90,7 @@ def grab(hwnd, out_path):
 
 
 if __name__ == "__main__":
-    part = sys.argv[1] if len(sys.argv) > 1 else "天气哨兵"
+    part = sys.argv[1] if len(sys.argv) > 1 else "天气提醒"
     out = sys.argv[2] if len(sys.argv) > 2 else "shot.bmp"
     wins = find_window(part)
     if not wins:

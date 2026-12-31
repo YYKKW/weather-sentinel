@@ -597,7 +597,7 @@ namespace WeatherAlert
         void DeleteRule(Rule r)
         {
             if (r == null) return;
-            if (MessageBox.Show(FindForm(), "确定删除规则「" + r.Name + "」？", "天气哨兵", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            if (MessageBox.Show(FindForm(), "确定删除规则「" + r.Name + "」？", "天气提醒", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
             lock (app.CfgLock) { app.Cfg.Rules.Remove(r); }
             app.RefreshUiLight();
         }

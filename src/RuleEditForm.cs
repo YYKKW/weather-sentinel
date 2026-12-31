@@ -436,14 +436,14 @@ namespace WeatherAlert
             string name = txtName.Text.Trim();
             if (name.Length == 0)
             {
-                MessageBox.Show(this, "请填写规则名称。", "天气哨兵", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, "请填写规则名称。", "天气提醒", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 txtName.Focus();
                 return false;
             }
             string tpl = txtTpl.Text.Trim();
             if (tpl.Length == 0)
             {
-                MessageBox.Show(this, "请填写提醒内容（可用默认模板）。", "天气哨兵", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, "请填写提醒内容（可用默认模板）。", "天气提醒", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 txtTpl.Focus();
                 return false;
             }
@@ -470,7 +470,7 @@ namespace WeatherAlert
             int mask = weekdays.Mask;
             if (!work.AllDay && mask == 0)
             {
-                MessageBox.Show(this, "未启用“全天生效”时，请至少选择一天。", "天气哨兵", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, "未启用“全天生效”时，请至少选择一天。", "天气提醒", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return false;
             }
             if (mask == 0) mask = 127;

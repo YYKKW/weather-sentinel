@@ -97,7 +97,7 @@ namespace WeatherAlert
 
             ni = new NotifyIcon();
             ni.Icon = AppIcon;
-            ni.Text = "天气哨兵";
+            ni.Text = "天气提醒";
             ContextMenuStrip menu = new ContextMenuStrip();
             menu.Font = Theme.FBase;
             ToolStripMenuItem miOpen = new ToolStripMenuItem("打开主界面");
@@ -313,7 +313,7 @@ namespace WeatherAlert
 
         public void RefreshTrayText()
         {
-            string t = "天气哨兵";
+            string t = "天气提醒";
             Snapshot s = LastSnap;
             if (s != null)
             {
