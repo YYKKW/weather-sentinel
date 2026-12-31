@@ -207,7 +207,7 @@ namespace WeatherAlert
             about = new Label();
             about.AutoSize = false; about.Size = new Size(378, 36); about.Location = new Point(414, 504);
             about.Font = Theme.FSmall; about.ForeColor = Theme.Text3; about.BackColor = Theme.MainBg;
-            about.Text = "天气提醒 1.1.1 · 配置保存在 %APPDATA%\\WeatherAlert\r\n退出/卸载：右键托盘图标退出；卸载在系统「已安装的应用」中操作";
+            about.Text = "天气提醒 1.1.2 · 配置保存在 %APPDATA%\\WeatherAlert\r\n退出/卸载：右键托盘图标退出；卸载在系统「已安装的应用」中操作";
             Controls.Add(btnSave); Controls.Add(lblSaved); Controls.Add(about);
         }
 
