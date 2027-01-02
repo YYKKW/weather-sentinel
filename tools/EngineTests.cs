@@ -96,6 +96,8 @@ public static class EngineTests
         TestDaily();
         Console.WriteLine("== placeholders ==");
         TestPlaceholders();
+        Console.WriteLine("== sources ==");
+        TestSources();
         Console.WriteLine("== config store ==");
         TestStore();
         Console.WriteLine();
@@ -502,12 +504,26 @@ public static class EngineTests
         Check(f.Count == 1 && f[0].Message == expect, "占位符全部替换正确: " + (f.Count > 0 ? f[0].Message : ""));
     }
 
+    static void TestSources()
+    {
+        Check(WeatherSources.Normalize(null) == "auto" && WeatherSources.Normalize("") == "auto", "空来源回退 auto");
+        Check(WeatherSources.Normalize("not_a_source") == "auto", "未知来源回退 auto");
+        Check(WeatherSources.Get("cma_grapes_global").Model == "cma_grapes_global", "中国气象局来源映射到模型参数");
+        Check(WeatherSources.Get("auto").Model == "", "auto 不传模型参数（与旧版请求一致）");
+        bool idxOk = true;
+        for (int i = 0; i < WeatherSources.All.Length; i++)
+            if (WeatherSources.IndexOf(WeatherSources.All[i].Key) != i || WeatherSources.KeyAt(i) != WeatherSources.All[i].Key) idxOk = false;
+        Check(idxOk, "来源列表与下拉索引往返");
+    }
+
     static void TestStore()
     {
         string dir = Path.Combine(Path.GetTempPath(), "wa_test_" + Guid.NewGuid().ToString("N"));
         string path = Path.Combine(dir, "config.json");
         Config c = Defaults.CreateConfig();
         Check(c.Rules.Count == 7, "默认配置含 7 条规则");
+        Check(c.Source == "auto", "默认信息来源为 auto");
+        c.Source = "ecmwf_ifs025";
         c.City.Name = "上海"; c.City.Lat = 31.2304; c.City.Lon = 121.4737;
         c.PollMinutes = 5; c.PopupSeconds = 12; c.Sound = false; c.NotifyMode = "popup";
         c.Quiet.Start = "22:30"; c.Quiet.End = "06:45";
@@ -520,6 +536,7 @@ public static class EngineTests
         ConfigStore.Save(path, c);
         Config d = ConfigStore.Load(path);
         Check(d.City.Name == "上海" && d.City.Lat == 31.2304 && d.PollMinutes == 5 && d.PopupSeconds == 12 && !d.Sound && d.NotifyMode == "popup", "基础设置往返");
+        Check(d.Source == "ecmwf_ifs025", "信息来源往返");
         Check(d.Quiet.Start == "22:30" && d.Quiet.End == "06:45", "免打扰往返");
         Rule dr = d.Rules[0];
         Check(d.Rules.Count == 7 && dr.Type == "rain_soon" && dr.P["minutes"] == 60 && dr.P["threshold"] == 0.1, "规则参数往返");

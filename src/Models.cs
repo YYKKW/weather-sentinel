@@ -58,10 +58,62 @@ namespace WeatherAlert
         }
     }
 
+    /// <summary>可选的天气预报信息来源（均为 Open-Meteo 平台下的预报模型）。</summary>
+    public class SourceDef
+    {
+        public string Key;    // 配置中保存的标识
+        public string Name;   // 设置页下拉显示名
+        public string Model;  // Open-Meteo models 参数；空 = 不传，使用平台默认最佳匹配
+        public SourceDef(string key, string name, string model) { Key = key; Name = name; Model = model; }
+    }
+
+    public static class WeatherSources
+    {
+        public const string Auto = "auto";
+
+        public static readonly SourceDef[] All = new SourceDef[] {
+            new SourceDef(Auto, "自动（Open-Meteo 最佳匹配）", ""),
+            new SourceDef("cma_grapes_global", "中国气象局 GRAPES 全球", "cma_grapes_global"),
+            new SourceDef("ecmwf_ifs025", "欧洲中期天气预报中心 IFS", "ecmwf_ifs025"),
+            new SourceDef("gfs_global", "美国 NOAA GFS 全球", "gfs_global"),
+            new SourceDef("icon_global", "德国气象局 DWD ICON 全球", "icon_global")
+        };
+
+        /// <summary>空值或未知来源回退到 auto，保证旧配置与手改配置安全。</summary>
+        public static string Normalize(string key)
+        {
+            if (!string.IsNullOrEmpty(key))
+                for (int i = 0; i < All.Length; i++)
+                    if (string.Equals(All[i].Key, key, StringComparison.OrdinalIgnoreCase)) return All[i].Key;
+            return Auto;
+        }
+
+        public static SourceDef Get(string key)
+        {
+            string k = Normalize(key);
+            for (int i = 0; i < All.Length; i++) if (All[i].Key == k) return All[i];
+            return All[0];
+        }
+
+        public static int IndexOf(string key)
+        {
+            string k = Normalize(key);
+            for (int i = 0; i < All.Length; i++) if (All[i].Key == k) return i;
+            return 0;
+        }
+
+        public static string KeyAt(int index)
+        {
+            if (index < 0 || index >= All.Length) return Auto;
+            return All[index].Key;
+        }
+    }
+
     public class Config
     {
         public City City = new City();
         public int PollMinutes = 10;
+        public string Source = WeatherSources.Auto; // 天气预报信息来源（Open-Meteo 模型）
         public bool AqiEnabled = true;
         public int AqiEveryMinutes = 30;
         public string NotifyMode = "balloon"; // balloon / popup
@@ -305,6 +357,7 @@ namespace WeatherAlert
                     c.City.Lon = Json.Num(o, "lon", c.City.Lon);
                 }
                 c.PollMinutes = (int)Json.Num(root, "pollMinutes", c.PollMinutes);
+                c.Source = WeatherSources.Normalize(Json.Str(root, "source", c.Source));
                 c.AqiEnabled = Json.Bool(root, "aqiEnabled", c.AqiEnabled);
                 c.AqiEveryMinutes = (int)Json.Num(root, "aqiEveryMinutes", c.AqiEveryMinutes);
                 c.NotifyMode = Json.Str(root, "notifyMode", c.NotifyMode);
@@ -388,6 +441,7 @@ namespace WeatherAlert
             city["name"] = c.City.Name; city["lat"] = c.City.Lat; city["lon"] = c.City.Lon;
             root["city"] = city;
             root["pollMinutes"] = c.PollMinutes;
+            root["source"] = WeatherSources.Normalize(c.Source);
             root["aqiEnabled"] = c.AqiEnabled;
             root["aqiEveryMinutes"] = c.AqiEveryMinutes;
             root["notifyMode"] = c.NotifyMode;

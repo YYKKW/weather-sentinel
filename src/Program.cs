@@ -75,9 +75,10 @@ namespace WeatherAlert
                 Config cfg = ConfigStore.Load(path);
                 City city = cfg.City;
                 W("城市: " + city.Name + " (" + city.Lat.ToString("0.####", CultureInfo.InvariantCulture) + ", " + city.Lon.ToString("0.####", CultureInfo.InvariantCulture) + ")");
+                W("信息来源: " + WeatherSources.Get(cfg.Source).Name);
 
                 Stopwatch sw = Stopwatch.StartNew();
-                Snapshot s = WeatherApi.FetchForecast(city);
+                Snapshot s = WeatherApi.FetchForecast(city, cfg.Source);
                 sw.Stop();
                 W("天气接口: OK " + sw.ElapsedMilliseconds + "ms → " + s.Text + "(" + s.Code + ") " + s.Temp.ToString("0.#", CultureInfo.InvariantCulture) + "℃ 体感 " + s.Feels.ToString("0.#", CultureInfo.InvariantCulture) + "℃ 湿度 " + s.Humidity.ToString("0", CultureInfo.InvariantCulture) + "% 风速 " + s.Wind.ToString("0.#", CultureInfo.InvariantCulture) + " 阵风 " + s.Gust.ToString("0.#", CultureInfo.InvariantCulture) + " 当前降水 " + s.Precip.ToString("0.##", CultureInfo.InvariantCulture) + "mm 正在降水=" + s.Wet);
                 List<string> nxt = new List<string>();

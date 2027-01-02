@@ -180,9 +180,9 @@ namespace WeatherAlert
         {
             Snapshot snap = null;
             string err = null;
-            City city;
-            lock (CfgLock) { city = new City(); city.Name = Cfg.City.Name; city.Lat = Cfg.City.Lat; city.Lon = Cfg.City.Lon; }
-            try { snap = WeatherApi.FetchForecast(city); }
+            City city; string source;
+            lock (CfgLock) { city = new City(); city.Name = Cfg.City.Name; city.Lat = Cfg.City.Lat; city.Lon = Cfg.City.Lon; source = Cfg.Source; }
+            try { snap = WeatherApi.FetchForecast(city, source); }
             catch (Exception ex) { err = FriendlyError(ex); }
 
             if (snap == null)

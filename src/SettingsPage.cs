@@ -32,12 +32,12 @@ namespace WeatherAlert
     public class SettingsPage : Control
     {
         readonly TrayApp app;
-        SectionCard cardLoc, cardMon, cardNoti, cardStart;
-        Label lblCurCity, lblCityMsg, lblLastFetch, lblSaved, lblSearch, lblMode, lblPopup, lblSec, lblQuiet, lblTo, lblQuietHint, lblPoll, lblPollHint, lblAqi, lblAqiEvery, lblData, lblSound, lblAuto, about;
+        SectionCard cardLoc, cardMon, cardNoti, cardStart, cardSource;
+        Label lblCurCity, lblCityMsg, lblLastFetch, lblSaved, lblSearch, lblMode, lblPopup, lblSec, lblQuiet, lblTo, lblQuietHint, lblPoll, lblPollHint, lblAqi, lblAqiEvery, lblData, lblSound, lblAuto, about, lblSourceHint;
         TextBox txtCitySearch;
         UiButton btnSearchCity, btnApplyCity, btnSave;
         ListBox lbCityResults;
-        ComboBox cbPoll, cbAqiEvery, cbNotifyMode;
+        ComboBox cbPoll, cbAqiEvery, cbNotifyMode, cbSource;
         ToggleSwitch tglAqi, tglSound, tglQuiet, tglAuto;
         NumericUpDown nudPopup;
         DateTimePicker dtQuietStart, dtQuietEnd;
@@ -53,6 +53,7 @@ namespace WeatherAlert
             BuildMonitor();
             BuildNotify();
             BuildStart();
+            BuildSource();
             BuildFooter();
             LoadSettings();
         }
@@ -127,7 +128,7 @@ namespace WeatherAlert
             cbAqiEvery = Combo(lblAqiEvery.Right + 10, 124, 90, new string[] { "15 分钟", "30 分钟", "60 分钟" });
 
             lblLastFetch = Lbl("上次成功更新：—", 16, 160, 0, Theme.FSmall, Theme.Text2);
-            lblData = Lbl("数据源：Open-Meteo（免费、免密钥）", 16, 180, 0, Theme.FSmall, Theme.Text3);
+            lblData = Lbl("数据平台：Open-Meteo（免费、免密钥）", 16, 180, 0, Theme.FSmall, Theme.Text3);
 
             cardMon.Controls.Add(lblPoll); cardMon.Controls.Add(cbPoll); cardMon.Controls.Add(lblPollHint);
             cardMon.Controls.Add(tglAqi); cardMon.Controls.Add(lblAqi); cardMon.Controls.Add(lblAqiEvery); cardMon.Controls.Add(cbAqiEvery);
@@ -195,6 +196,20 @@ namespace WeatherAlert
             Controls.Add(cardStart);
         }
 
+        // ---------- 信息来源 ----------
+        void BuildSource()
+        {
+            cardSource = new SectionCard(); cardSource.Title = "信息来源";
+            cardSource.SetBounds(414, 400, 378, 94);
+            string[] names = new string[WeatherSources.All.Length];
+            for (int i = 0; i < names.Length; i++) names[i] = WeatherSources.All[i].Name;
+            cbSource = Combo(16, 40, 346, names);
+            lblSourceHint = Lbl("保存后生效；仅影响天气与降水，空气与城市搜索不变", 16, 71, 346, Theme.FSmall, Theme.Text3);
+            cardSource.Controls.Add(cbSource);
+            cardSource.Controls.Add(lblSourceHint);
+            Controls.Add(cardSource);
+        }
+
         // ---------- 底部 ----------
         void BuildFooter()
         {
@@ -207,7 +222,7 @@ namespace WeatherAlert
             about = new Label();
             about.AutoSize = false; about.Size = new Size(378, 36); about.Location = new Point(414, 504);
             about.Font = Theme.FSmall; about.ForeColor = Theme.Text3; about.BackColor = Theme.MainBg;
-            about.Text = "天气提醒 1.1.2 · 配置保存在 %APPDATA%\\WeatherAlert\r\n退出/卸载：右键托盘图标退出；卸载在系统「已安装的应用」中操作";
+            about.Text = "天气提醒 1.2.0 · 配置保存在 %APPDATA%\\WeatherAlert\r\n退出/卸载：右键托盘图标退出；卸载在系统「已安装的应用」中操作";
             Controls.Add(btnSave); Controls.Add(lblSaved); Controls.Add(about);
         }
 
@@ -227,6 +242,7 @@ namespace WeatherAlert
             lock (app.CfgLock)
             {
                 cbPoll.SelectedIndex = PollIndex(app.Cfg.PollMinutes);
+                cbSource.SelectedIndex = WeatherSources.IndexOf(app.Cfg.Source);
                 tglAqi.Checked = app.Cfg.AqiEnabled;
                 cbAqiEvery.SelectedIndex = AqiIndex(app.Cfg.AqiEveryMinutes);
                 cbAqiEvery.Enabled = app.Cfg.AqiEnabled;
@@ -258,6 +274,7 @@ namespace WeatherAlert
             lock (app.CfgLock)
             {
                 app.Cfg.PollMinutes = PollMinutes(cbPoll.SelectedIndex);
+                app.Cfg.Source = WeatherSources.KeyAt(cbSource.SelectedIndex);
                 app.Cfg.AqiEnabled = tglAqi.Checked;
                 app.Cfg.AqiEveryMinutes = AqiMinutes(cbAqiEvery.SelectedIndex);
                 app.Cfg.NotifyMode = cbNotifyMode.SelectedIndex == 1 ? "popup" : "balloon";
@@ -349,7 +366,7 @@ namespace WeatherAlert
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.Clear(Theme.MainBg);
             UiKit.Text(g, "设置", Theme.FPageTitle, Theme.Text, 24, 16);
-            UiKit.Text(g, "城市、轮询间隔、通知方式与免打扰；修改后点「保存设置」生效", Theme.FSub, Theme.Text2, 25, 48);
+            UiKit.Text(g, "城市、轮询间隔、信息来源、通知方式与免打扰；修改后点「保存设置」生效", Theme.FSub, Theme.Text2, 25, 48);
         }
     }
 }

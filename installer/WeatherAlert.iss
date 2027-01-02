@@ -3,9 +3,10 @@
 ;        安装前会让正在运行的旧实例优雅退出，并清理旧名称的快捷方式。
 ; 1.1.2：修正 1.1.0/1.1.1 的 AppId 少一个右花括号，导致“已安装的应用”出现两条记录、
 ;        开始菜单组名仍是「天气哨兵」的问题；安装时自动清理错位的旧卸载条目与旧卸载器。
+; 1.2.0：设置页新增「信息来源」，可选 Open-Meteo 自动或 CMA/ECMWF/GFS/ICON 预报模型；其余不变。
 
 #define MyAppName "天气提醒"
-#define MyAppVersion "1.1.2"
+#define MyAppVersion "1.2.0"
 #define MyAppExeName "WeatherAlert.exe"
 #define MyAppPublisher "WeatherAlert"
 #define MyAppId "B7E1C3A4-5F2D-4C9A-9D2E-7A6F1B8C4D10"
@@ -17,7 +18,7 @@ AppVersion={#MyAppVersion}
 AppVerName={#MyAppName} {#MyAppVersion}
 AppPublisher={#MyAppPublisher}
 AppComments=轻量天气监控与主动提醒（托盘常驻）
-VersionInfoVersion=1.1.2.0
+VersionInfoVersion=1.2.0.0
 VersionInfoDescription={#MyAppName} 安装程序
 VersionInfoProductName={#MyAppName}
 VersionInfoCompany={#MyAppPublisher}

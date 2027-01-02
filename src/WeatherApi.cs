@@ -134,9 +134,17 @@ namespace WeatherAlert
 
         public static Snapshot FetchForecast(City city)
         {
+            return FetchForecast(city, WeatherSources.Auto);
+        }
+
+        /// <summary>按所选信息来源抓取天气；source 为空或未知时使用 Open-Meteo 自动最佳匹配。</summary>
+        public static Snapshot FetchForecast(City city, string source)
+        {
+            SourceDef def = WeatherSources.Get(source);
             string url = "https://api.open-meteo.com/v1/forecast?latitude=" + F(city.Lat) + "&longitude=" + F(city.Lon)
                 + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_gusts_10m"
                 + "&minutely_15=precipitation&forecast_minutely_15=8&timezone=auto";
+            if (def.Model.Length > 0) url += "&models=" + def.Model;
             string body = Get(url, 15000);
             object root = Json.Parse(body);
             Dictionary<string, object> cur = Json.Obj(Json.Obj(root)["current"]);
